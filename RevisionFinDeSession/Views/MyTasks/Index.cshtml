@@ -9,14 +9,26 @@
         // TODO: Mettre la couleur de fond des lignes <tr> du tableau en gris plus ou moins foncé
         // #D3D3D3 pour les lignes impaires
         // #E4E4E4 pour les lignes paires
-
-
+        $("tbody > tr").odd().css("background-color", "#D3D3D3");
+        $("tbody > tr").even().css("background-color", "#E4E4E4");
 
         // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
+        $(".complete").on("click", function (){
+            let button = $(this);
+            let parent = button.parent();
+            
 
+            $.get('MyTasks/Complete/', { "id": button.attr("taskId") }, function(data) {
 
+                let date = new Date(data);
+
+                button.remove();
+                parent.append(" <b>" + date.toLocaleDateString() + "</b>");
+            });
+
+        });
 
         // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
         // Note: Il faut également retirer le <tr> de la table
@@ -41,6 +53,10 @@
                 @Locals["IsDone"]
             </th>
             <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
+            <th>
+                Name
+            </th>
+
             <th>Actions</th>
         </tr>
     </thead>
@@ -64,6 +80,7 @@
 
                 </td>
                 <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
+                <td>@item.Project.Name</td>
                 <td>
                     <button type="button" class="btn btn-primary details" taskId="@item.Id">@Locals["Details"]</button>
                     <button type="button" class="btn btn-danger delete" taskId="@item.Id">@Locals["Delete"]</button>
